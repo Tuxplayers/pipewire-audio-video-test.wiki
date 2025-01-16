@@ -1,5 +1,5 @@
 MIT License
-
+ENGLISH:
 Copyright (c) 2025 TUXPLAYER
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -19,3 +19,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+DEUTSCH:
+MIT-Lizenz
+
+Copyright (c) 2025 TUXPLAYER
+
+Hiermit wird unentgeltlich die Erlaubnis erteilt, jedem, der eine Kopie dieser Software und der zugehörigen Dokumentationsdateien (die "Software") erhält, uneingeschränkt mit der Software zu verfahren, einschließlich unter anderem der Rechte zur Nutzung, Kopie, Modifikation, Zusammenführung, Veröffentlichung, Verbreitung, Unterlizenzierung und/oder zum Verkauf von Kopien der Software, sowie Personen, denen die Software bereitgestellt wird, dies zu gestatten, unter den folgenden Bedingungen:
+
+Der obige Urheberrechtshinweis und dieser Erlaubnishinweis müssen in allen Kopien oder wesentlichen Teilen der Software enthalten sein.
+
+DIE SOFTWARE WIRD "WIE BESEHEN" BEREITGESTELLT, OHNE JEGLICHE AUSDRÜCKLICHE ODER IMPLIZIERTE GARANTIEN, EINSCHLIESSLICH ABER NICHT BESCHRÄNKT AUF DIE GARANTIEN DER MARKTGÄNGIGKEIT, DER EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND DER NICHTVERLETZUNG. DIE AUTOREN ODER URHEBERRECHTSINHABER SIND NICHT HAFTBAR FÜR ANSPRÜCHE, SCHÄDEN ODER ANDERE VERPFLICHTUNGEN, SEI ES DURCH EINEN VERTRAG, EIN DELIKT ODER ANDERWEITIG, DIE AUS ODER IN VERBINDUNG MIT DER SOFTWARE ODER DER VERWENDUNG ODER ANDEREN VORGÄNGEN IN DER SOFTWARE ENTSTEHEN.
