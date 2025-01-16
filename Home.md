@@ -20,33 +20,33 @@ Python Dependencies
 
 Install the required Python libraries:
 
-pip install sounddevice numpy opencv-python
+`pip install sounddevice numpy opencv-python`
 
 ## PipeWire Configuration
 
 Ensure PipeWire is running with an appropriate sample rate. To check or adjust, modify the configuration file:
 
-nano ~/.config/pipewire/pipewire.conf
+`nano ~/.config/pipewire/pipewire.conf`
 
 ## Set the following values:
 
-default.clock.rate = 48000
-default.clock.allowed-rates = [ 44100 48000 ]
+`default.clock.rate = 48000`
+`default.clock.allowed-rates = [ 44100 48000 ]`
 
 ## Restart PipeWire:
 
-systemctl --user restart pipewire pipewire-pulse
+`systemctl --user restart pipewire pipewire-pulse`
 
 Usage
 
     Clone the repository:
 
-git clone https://github.com/TUXPLAYER/pipewire-audio-video-test.git
-cd pipewire-audio-video-test
+`git clone https://github.com/TUXPLAYER/pipewire-audio-video-test.git`
+`cd pipewire-audio-video-test`
 
 ## Run the script:
 
-    python pipewire_audio_video_test.py
+    `python pipewire_audio_video_test.py`
 
 ## Troubleshooting
 ## Common Issues
@@ -55,19 +55,19 @@ cd pipewire-audio-video-test
         Ensure PipeWire's sample rate matches the script's sample rate (default: 48000 Hz).
         Verify the configuration with:
 
-    pactl info | grep "Default Sample Rate"
+    `pactl info | grep "Default Sample Rate"`
 
 ## Audio Not Playing
 
     Check that the default audio sink is correctly configured:
 
-    pactl list sinks
+   ` pactl list sinks`
 
 ## Video Not Displaying
 
     Ensure opencv-python is installed correctly:
 
-        pip install opencv-python
+        `pip install opencv-python`
 
 ## Contributing
 
@@ -76,11 +76,11 @@ Contributions are welcome! Here's how you can help:
     Fork the repository.
     Create a new branch:
 
-git checkout -b feature-name
+`git checkout -b feature-name`
 
 Commit your changes:
 
-git commit -m "Add feature-name"
+`git commit -m "Add feature-name"`
 
 ## Push to the branch:
 
