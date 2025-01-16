@@ -11,6 +11,7 @@ This project provides a Python script to test audio and video functionalities un
 - [Features](#features)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
+- [Setting Up a Virtual Environment](#setting-up-a-virtual-environment)
 - [Usage](#usage)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -67,6 +68,37 @@ Clone the repository and navigate into it:
 git clone https://github.com/TUXPLAYER/pipewire-audio-video-test.git
 cd pipewire-audio-video-test
 ```
+
+---
+
+## Setting Up a Virtual Environment
+
+To ensure a clean and isolated Python environment, create and activate a virtual environment:
+
+1. Create a virtual environment:
+   ```bash
+   python -m venv venv
+   ```
+
+2. Activate the virtual environment:
+   - For Linux/Mac:
+     ```bash
+     source venv/bin/activate
+     ```
+   - For Windows:
+     ```bash
+     venv\Scripts\activate
+     ```
+
+3. Install the required dependencies within the virtual environment:
+   ```bash
+   pip install sounddevice numpy opencv-python
+   ```
+
+4. Verify the setup by running the script:
+   ```bash
+   python pipewire_audio_video_test.py
+   ```
 
 ---
 
