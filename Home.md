@@ -1,93 +1,103 @@
-# Welcome to the pipewire-audio-video-test wiki!
-# PipeWire Audio and Video Test
+PipeWire Audio and Video Test
+Introduction
 
-## Overview
+This project provides a Python script to test audio and video functionalities under PipeWire. It plays a sine wave for audio testing and displays a test image for video testing.
+Table of Contents
 
-This project provides a simple Python script to test audio and video functionality under PipeWire. The script plays a sine wave for audio testing and displays a test image for video testing.
+    [Features](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/_edit#features)
+    [Prerequisites](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/_edit#prerequisites)
+    [Installation](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/_edit#installation)
+    [Usage](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/_edit#usage)
+    [Troubleshooting](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/_edit#troubleshooting)
+    [Contributing](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/_edit#contributing)
+    [License](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/_edit#license)
+
 Features
 
-    Audio Test: Generates a sine wave (440 Hz) and plays it for 5 seconds.
-    Video Test: Displays a gradient test image with a text overlay.
+    Audio Test: Generates a 440 Hz sine wave (A4 note) and plays it for 5 seconds.
+    Video Test: Displays a gradient test image with text overlay.
     Fully compatible with PipeWire.
 
-## Prerequisites
-## Required Software
+Prerequisites
+Required Software
 
     Python 3.6+
-    PipeWire properly installed and configured.
+    PipeWire installed and running on your system.
 
 Python Dependencies
 
 Install the required Python libraries:
 
-`pip install sounddevice numpy opencv-python`
+pip install sounddevice numpy opencv-python
 
-## PipeWire Configuration
+PipeWire Configuration
 
-Ensure PipeWire is running with an appropriate sample rate. To check or adjust, modify the configuration file:
+Ensure PipeWire is properly configured with an appropriate sample rate. Modify or create the configuration file:
 
-`nano ~/.config/pipewire/pipewire.conf`
+nano ~/.config/pipewire/pipewire.conf
 
-## Set the following values:
+Set the following values:
 
-`default.clock.rate = 48000`
-`default.clock.allowed-rates = [ 44100 48000 ]`
+default.clock.rate = 48000
+default.clock.allowed-rates = [ 44100 48000 ]
 
-## Restart PipeWire:
+Restart PipeWire:
 
-`systemctl --user restart pipewire pipewire-pulse`
+systemctl --user restart pipewire pipewire-pulse
+
+Installation
+
+Clone the repository and navigate into it:
+
+git clone https://github.com/TUXPLAYER/pipewire-audio-video-test.git
+cd pipewire-audio-video-test
 
 Usage
 
-    Clone the repository:
+Run the script to test audio and video functionalities:
 
-`git clone https://github.com/TUXPLAYER/pipewire-audio-video-test.git`
-`cd pipewire-audio-video-test`
+python pipewire_audio_video_test.py
 
-## Run the script:
+Troubleshooting
+Common Issues
+Invalid Sample Rate Error
 
-    `python pipewire_audio_video_test.py`
+    Ensure PipeWire's sample rate matches the script's sample rate (default: 48000 Hz).
+    Check the current configuration with:
 
-## Troubleshooting
-## Common Issues
+    pactl info | grep "Default Sample Rate"
 
-    Invalid Sample Rate Error
-        Ensure PipeWire's sample rate matches the script's sample rate (default: 48000 Hz).
-        Verify the configuration with:
+Audio Not Playing
 
-    `pactl info | grep "Default Sample Rate"`
+    Verify the default audio sink is correctly configured:
 
-## Audio Not Playing
+    pactl list sinks
 
-    Check that the default audio sink is correctly configured:
-
-   ` pactl list sinks`
-
-## Video Not Displaying
+Video Not Displaying
 
     Ensure opencv-python is installed correctly:
 
-        `pip install opencv-python`
+    pip install opencv-python
 
-## Contributing
+Contributing
 
-Contributions are welcome! Here's how you can help:
+Contributions are welcome! Follow these steps to contribute:
 
     Fork the repository.
     Create a new branch:
 
-`git checkout -b feature-name`
+git checkout -b feature-name
 
 Commit your changes:
 
-`git commit -m "Add feature-name"`
+git commit -m "Add feature-name"
 
-## Push to the branch:
+Push to your branch:
 
     git push origin feature-name
 
-    Submit a pull request.
+    Open a pull request.
 
-## License
+License
 
-This project is licensed under the MIT License. Use at your own risk. The author assumes no liability for damages or issues caused by this script.
+This project is licensed under the MIT License. Use at your own risk. The author assumes no liability for damages or issues caused by the use of this script.
