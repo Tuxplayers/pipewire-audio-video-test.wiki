@@ -8,12 +8,12 @@ This project provides a Python script to test audio and video functionalities un
 
 ## Table of Contents
 
-- [Features](#features)  
-- [Prerequisites](#prerequisites)  
-- [Installation](#installation)  
-- [Usage](#usage)  
-- [Troubleshooting](#troubleshooting)  
-- [Contributing](#contributing)  
+- [Features](#features)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
 - [License](#license)
 
 ---
@@ -38,78 +38,93 @@ This project provides a Python script to test audio and video functionalities un
 Install the required Python libraries:
 ```bash
 pip install sounddevice numpy opencv-python
+```
 
-PipeWire Configuration
+### PipeWire Configuration
 
 Ensure PipeWire is properly configured with an appropriate sample rate. Modify or create the configuration file:
-
+```bash
 nano ~/.config/pipewire/pipewire.conf
+```
 
 Set the following values:
-
+```ini
 default.clock.rate = 48000
 default.clock.allowed-rates = [ 44100 48000 ]
+```
 
 Restart PipeWire:
-
+```bash
 systemctl --user restart pipewire pipewire-pulse
+```
 
-Installation
+---
+
+## Installation
 
 Clone the repository and navigate into it:
-
+```bash
 git clone https://github.com/TUXPLAYER/pipewire-audio-video-test.git
 cd pipewire-audio-video-test
+```
 
-Usage
+---
+
+## Usage
 
 Run the script to test audio and video functionalities:
-
+```bash
 python pipewire_audio_video_test.py
+```
 
-Troubleshooting
-Common Issues
-Invalid Sample Rate Error
+---
 
-    Ensure PipeWire's sample rate matches the script's sample rate (default: 48000 Hz).
-    Check the current configuration with:
+## Troubleshooting
 
-    pactl info | grep "Default Sample Rate"
+### Common Issues
 
-Audio Not Playing
+#### Invalid Sample Rate Error
+- Ensure PipeWire's sample rate matches the script's sample rate (default: `48000 Hz`).
+- Check the current configuration with:
+  ```bash
+  pactl info | grep "Default Sample Rate"
+  ```
 
-    Verify the default audio sink is correctly configured:
+#### Audio Not Playing
+- Verify the default audio sink is correctly configured:
+  ```bash
+  pactl list sinks
+  ```
 
-    pactl list sinks
+#### Video Not Displaying
+- Ensure `opencv-python` is installed correctly:
+  ```bash
+  pip install opencv-python
+  ```
 
-Video Not Displaying
+---
 
-    Ensure opencv-python is installed correctly:
-
-    pip install opencv-python
-
-Contributing
+## Contributing
 
 Contributions are welcome! Follow these steps to contribute:
 
-    Fork the repository.
-    Create a new branch:
+1. Fork the repository.
+2. Create a new branch:
+   ```bash
+   git checkout -b feature-name
+   ```
+3. Commit your changes:
+   ```bash
+   git commit -m "Add feature-name"
+   ```
+4. Push to your branch:
+   ```bash
+   git push origin feature-name
+   ```
+5. Open a pull request.
 
-git checkout -b feature-name
+---
 
-Commit your changes:
+## License
 
-git commit -m "Add feature-name"
-
-Push to your branch:
-
-    git push origin feature-name
-
-    Open a pull request.
-
-License
-
-This project is licensed under the MIT License. Use at your own risk. The author assumes no liability for damages or issues caused by the use of this script.
-
-
-
+This project is licensed under the [MIT License](LICENSE). Use at your own risk. The author assumes no liability for damages or issues caused by the use of this script.
