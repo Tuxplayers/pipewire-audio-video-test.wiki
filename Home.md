@@ -1,192 +1,115 @@
 # PipeWire Audio and Video Test
 
-## Introduction
+## About
 
-This project was created as a small experimental project while learning and experimenting with GitHub, Linux, Python, and PipeWire.
+This repository is a small experimental project created while learning and testing GitHub, Linux, Python and PipeWire.
 
-The original idea was to create a simple Python test program for basic audio and video functionality under PipeWire.
+The original idea was to create a simple test program for basic audio and video functionality using PipeWire.
 
-This was a small test project and was never intended to be a finished, production-ready, or actively maintained software project.
-
----
+This project was never intended to be production-ready software.
 
 ## Project Status
 
-**Status: Experimental / Archived**
+**Status: Archived / Experimental**
 
 This is an old test project and is no longer actively maintained.
 
-The original Python script is not currently included in this repository.
+The original Python test script is **not currently included in this repository**.
 
-The documentation below describes the original project concept and the environment used during the experiment.
-
----
+Therefore, the original script cannot be reproduced from this repository with certainty.
 
 ## Original Project Concept
 
-The original test program was intended to provide basic audio and video testing under PipeWire.
+The original project was intended to test basic PipeWire functionality.
 
-### Features
+### Planned Features
 
-- **Audio Test:** Generate and play a 440 Hz sine wave (A4) for approximately 5 seconds.
-- **Video Test:** Display a simple gradient test image with a text overlay.
-- **PipeWire:** Use the Linux PipeWire audio infrastructure.
-- **Python:** Use Python together with audio and video libraries.
+- Generate a 440 Hz sine wave for approximately 5 seconds
+- Test basic audio output
+- Display a simple video test image
+- Use a gradient background with text
+- Test audio and video functionality in a PipeWire environment
 
-The original Python project used or was intended to use:
+### Planned Python Dependencies
+
+The original concept used Python packages such as:
 
 - `sounddevice`
 - `numpy`
 - `opencv-python`
 
----
+The exact original implementation is no longer available.
 
 ## Important Notice
 
-This repository contains experimental material.
+This repository is primarily kept as a **learning and experimental project**.
 
-Any code, commands, configuration examples, or information found here is provided for educational and experimental purposes only.
+It should not be considered a complete or maintained PipeWire testing tool.
 
-If you copy, modify, execute, or otherwise use any code or command from this repository, you are responsible for your own actions and your own system.
+Any code copied, modified or executed from this repository is used **at your own responsibility**.
 
-Please read and understand the code before using it.
+The author is not responsible for damage, configuration problems, data loss or other consequences resulting from the use or modification of code from this repository.
 
-Test everything in your own environment and adapt it to your own Linux distribution, hardware, software versions, and configuration.
+## Example Maker Script
 
-**Copying and pasting code does not transfer responsibility to the author.**
+The following is an example of the style used for Linux scripts by the author.
 
-The author assumes no responsibility for damage, data loss, configuration problems, system instability, or other issues resulting from the use or modification of the material contained in this repository.
+**Important:** This is **NOT the missing original PipeWire Python script**.
 
----
+```bash
+#!/bin/bash
+#
+# Maker:        Heiko Schäfer (TUXPLAYER)
+# Datum:        $(date '+%d.%m.%Y')
+# Zeit:         $(date '+%H:%M:%S')
+# Version:      1.0
+# Beschreibung: Beispiel eines einfachen Linux-Testskripts
+# Zweck:        System-Optimierung / Automatisierung
+# --------------------------------------------------------------------------
+# "I'm a Maker - All stupid people are bracker in my way"
+#
 
-## Prerequisites
+echo "TUXPLAYER Linux Test Script"
+echo "Datum: $(date '+%d.%m.%Y')"
+echo "Zeit:   $(date '+%H:%M:%S')"
+echo
 
-The original project was intended for a Linux system with:
+echo "System:"
+uname -a
 
-- Python 3.6 or newer
-- PipeWire installed and running
-- A working audio device
+echo
+echo "PipeWire:"
 
-The original Python test used or was intended to use the following Python packages:
+if command -v pipewire >/dev/null 2>&1; then
+    pipewire --version
+else
+    echo "PipeWire wurde nicht gefunden."
+fi
+Why This Repository Exists
 
-```text
-sounddevice
-numpy
-opencv-python
-Python Virtual Environment
+This repository represents an earlier stage of experimenting with:
 
-For Python experiments, a virtual environment is recommended.
+Linux
+Python
+PipeWire
+Git
+GitHub
+Software documentation
 
-Create a virtual environment:
-
-python -m venv venv
-
-Activate it on Linux/macOS:
-
-source venv/bin/activate
-
-Install the required packages:
-
-pip install sounddevice numpy opencv-python
-PipeWire Configuration
-
-The original test environment used a sample rate of 48 kHz.
-
-An example configuration was:
-
-default.clock.rate = 48000
-default.clock.allowed-rates = [ 44100 48000 ]
-
-PipeWire can be restarted with:
-
-systemctl --user restart pipewire pipewire-pulse
-
-Important: PipeWire configuration depends on the Linux distribution and installed PipeWire version.
-
-Do not blindly replace configuration files. Check your own system configuration first.
-
-Original Script
-
-The original README referred to a Python file named:
-
-pipewire_audio_video_test.py
-
-The original documentation used the following command:
-
-python pipewire_audio_video_test.py
-
-However, the original Python script is no longer included in this GitHub repository.
-
-Therefore, the command above is preserved only as historical documentation of the original project.
-
-It should not be assumed that the command will work with the current contents of this repository.
-
-Troubleshooting
-
-The following commands were originally useful when testing PipeWire.
-
-Check the Current Sample Rate
-pactl info | grep "Default Sample Rate"
-List Available Audio Sinks
-pactl list sinks
-Check PipeWire
-systemctl --user status pipewire
-Check PipeWire PulseAudio Compatibility
-systemctl --user status pipewire-pulse
-Using the Examples
-
-The examples and commands in this README are provided as a starting point for experimentation.
-
-If you decide to use any of them:
-
-Read the code or command.
-Understand what it does.
-Copy it into your own environment if required.
-Adapt it to your system.
-Test it yourself.
-Take responsibility for the resulting code and its execution.
-
-Linux systems can differ significantly in hardware, configuration, distribution, kernel, PipeWire version, and installed software.
+It is kept as a small record of that learning process.
 
 Contributing
 
-This repository is no longer actively developed.
+This repository is currently archived and is not actively developed.
 
-It is preserved as a small example of an early GitHub learning and experimentation project.
-
-Contributions are therefore not expected.
+If you find an issue, feel free to open a GitHub issue for discussion.
 
 License
 
-This project is licensed under the [MIT License](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/LICENSE).
+See the LICENSE file included in this repository.
 
-Use the material at your own risk.
+Author
 
-The author assumes no liability for damages, data loss, configuration problems, system instability, or other issues resulting from the use of this project or any modified version of its contents.
+Heiko Schäfer — TUXPLAYER
 
-About This Repository
-
-This repository was one of my early experiments with GitHub.
-
-The purpose was to learn how to create, document, and work with a GitHub repository while experimenting with Linux, Python, and PipeWire.
-
-It was never intended to become a finished software project.
-
-The repository should therefore be understood as a learning and experimental project, rather than a maintained software package.
-
-Maker
-
-Maker: Heiko Schäfer (TUXPLAYER)
-Project: PipeWire Audio and Video Test
-Purpose: Learning / Experimentation
-Status: Archived / Experimental
-
-Final Note
-
-If you find something useful here, feel free to learn from it, copy it, modify it, and experiment with it.
-
-However:
-
-Read it. Understand it. Test it. Take responsibility for your own code.
-
-That is part of learning Linux and programming.
+Linux enthusiast, musician, programmer and maker.
