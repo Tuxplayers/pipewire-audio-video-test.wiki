@@ -2,161 +2,191 @@
 
 ## Introduction
 
-This project provides a Python script to test audio and video functionalities under **PipeWire**. It plays a sine wave for audio testing and displays a test image for video testing.
+This project was created as a small experimental project while learning and experimenting with GitHub, Linux, Python, and PipeWire.
+
+The original idea was to create a simple Python test program for basic audio and video functionality under PipeWire.
+
+This was a small test project and was never intended to be a finished, production-ready, or actively maintained software project.
 
 ---
 
-## Table of Contents
+## Project Status
 
-- [Features](#features)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Setting Up a Virtual Environment](#setting-up-a-virtual-environment)
-- [Usage](#usage)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
+**Status: Experimental / Archived**
+
+This is an old test project and is no longer actively maintained.
+
+The original Python script is not currently included in this repository.
+
+The documentation below describes the original project concept and the environment used during the experiment.
 
 ---
 
-## Features
+## Original Project Concept
 
-- **Audio Test**: Generates a 440 Hz sine wave (A4 note) and plays it for 5 seconds.
-- **Video Test**: Displays a gradient test image with text overlay.
-- Fully compatible with **PipeWire**.
+The original test program was intended to provide basic audio and video testing under PipeWire.
+
+### Features
+
+- **Audio Test:** Generate and play a 440 Hz sine wave (A4) for approximately 5 seconds.
+- **Video Test:** Display a simple gradient test image with a text overlay.
+- **PipeWire:** Use the Linux PipeWire audio infrastructure.
+- **Python:** Use Python together with audio and video libraries.
+
+The original Python project used or was intended to use:
+
+- `sounddevice`
+- `numpy`
+- `opencv-python`
+
+---
+
+## Important Notice
+
+This repository contains experimental material.
+
+Any code, commands, configuration examples, or information found here is provided for educational and experimental purposes only.
+
+If you copy, modify, execute, or otherwise use any code or command from this repository, you are responsible for your own actions and your own system.
+
+Please read and understand the code before using it.
+
+Test everything in your own environment and adapt it to your own Linux distribution, hardware, software versions, and configuration.
+
+**Copying and pasting code does not transfer responsibility to the author.**
+
+The author assumes no responsibility for damage, data loss, configuration problems, system instability, or other issues resulting from the use or modification of the material contained in this repository.
 
 ---
 
 ## Prerequisites
 
-### Required Software
+The original project was intended for a Linux system with:
 
-- **Python 3.6+**
-- **PipeWire** installed and running on your system.
+- Python 3.6 or newer
+- PipeWire installed and running
+- A working audio device
 
-### Python Dependencies
+The original Python test used or was intended to use the following Python packages:
 
-Install the required Python libraries:
-```bash
+```text
+sounddevice
+numpy
+opencv-python
+Python Virtual Environment
+
+For Python experiments, a virtual environment is recommended.
+
+Create a virtual environment:
+
+python -m venv venv
+
+Activate it on Linux/macOS:
+
+source venv/bin/activate
+
+Install the required packages:
+
 pip install sounddevice numpy opencv-python
-```
+PipeWire Configuration
 
-### PipeWire Configuration
+The original test environment used a sample rate of 48 kHz.
 
-Ensure PipeWire is properly configured with an appropriate sample rate. Modify or create the configuration file:
-```bash
-nano ~/.config/pipewire/pipewire.conf
-```
+An example configuration was:
 
-Set the following values:
-```ini
 default.clock.rate = 48000
 default.clock.allowed-rates = [ 44100 48000 ]
-```
 
-Restart PipeWire:
-```bash
+PipeWire can be restarted with:
+
 systemctl --user restart pipewire pipewire-pulse
-```
 
----
+Important: PipeWire configuration depends on the Linux distribution and installed PipeWire version.
 
-## Installation
+Do not blindly replace configuration files. Check your own system configuration first.
 
-Clone the repository and navigate into it:
-```bash
-git clone https://github.com/TUXPLAYER/pipewire-audio-video-test.git
-cd pipewire-audio-video-test
-```
+Original Script
 
----
+The original README referred to a Python file named:
 
-## Setting Up a Virtual Environment
+pipewire_audio_video_test.py
 
-To ensure a clean and isolated Python environment, create and activate a virtual environment:
+The original documentation used the following command:
 
-1. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   ```
-
-2. Activate the virtual environment:
-   - For Linux/Mac:
-     ```bash
-     source venv/bin/activate
-     ```
-   - For Windows:
-     ```bash
-     venv\Scripts\activate
-     ```
-
-3. Install the required dependencies within the virtual environment:
-   ```bash
-   pip install sounddevice numpy opencv-python
-   ```
-
-4. Verify the setup by running the script:
-   ```bash
-   python pipewire_audio_video_test.py
-   ```
-
----
-
-## Usage
-
-Run the script to test audio and video functionalities:
-```bash
 python pipewire_audio_video_test.py
-```
 
----
+However, the original Python script is no longer included in this GitHub repository.
 
-## Troubleshooting
+Therefore, the command above is preserved only as historical documentation of the original project.
 
-### Common Issues
+It should not be assumed that the command will work with the current contents of this repository.
 
-#### Invalid Sample Rate Error
-- Ensure PipeWire's sample rate matches the script's sample rate (default: `48000 Hz`).
-- Check the current configuration with:
-  ```bash
-  pactl info | grep "Default Sample Rate"
-  ```
+Troubleshooting
 
-#### Audio Not Playing
-- Verify the default audio sink is correctly configured:
-  ```bash
-  pactl list sinks
-  ```
+The following commands were originally useful when testing PipeWire.
 
-#### Video Not Displaying
-- Ensure `opencv-python` is installed correctly:
-  ```bash
-  pip install opencv-python
-  ```
+Check the Current Sample Rate
+pactl info | grep "Default Sample Rate"
+List Available Audio Sinks
+pactl list sinks
+Check PipeWire
+systemctl --user status pipewire
+Check PipeWire PulseAudio Compatibility
+systemctl --user status pipewire-pulse
+Using the Examples
 
----
+The examples and commands in this README are provided as a starting point for experimentation.
 
-## Contributing
+If you decide to use any of them:
 
-Contributions are welcome! Follow these steps to contribute:
+Read the code or command.
+Understand what it does.
+Copy it into your own environment if required.
+Adapt it to your system.
+Test it yourself.
+Take responsibility for the resulting code and its execution.
 
-1. Fork the repository.
-2. Create a new branch:
-   ```bash
-   git checkout -b feature-name
-   ```
-3. Commit your changes:
-   ```bash
-   git commit -m "Add feature-name"
-   ```
-4. Push to your branch:
-   ```bash
-   git push origin feature-name
-   ```
-5. Open a pull request.
+Linux systems can differ significantly in hardware, configuration, distribution, kernel, PipeWire version, and installed software.
 
----
+Contributing
 
-## License
+This repository is no longer actively developed.
 
-This project is licensed under the [MIT License](LICENSE). Use at your own risk. The author assumes no liability for damages or issues caused by the use of this script.
+It is preserved as a small example of an early GitHub learning and experimentation project.
+
+Contributions are therefore not expected.
+
+License
+
+This project is licensed under the [MIT License](https://github.com/Tuxplayers/pipewire-audio-video-test/wiki/Home/LICENSE).
+
+Use the material at your own risk.
+
+The author assumes no liability for damages, data loss, configuration problems, system instability, or other issues resulting from the use of this project or any modified version of its contents.
+
+About This Repository
+
+This repository was one of my early experiments with GitHub.
+
+The purpose was to learn how to create, document, and work with a GitHub repository while experimenting with Linux, Python, and PipeWire.
+
+It was never intended to become a finished software project.
+
+The repository should therefore be understood as a learning and experimental project, rather than a maintained software package.
+
+Maker
+
+Maker: Heiko Schäfer (TUXPLAYER)
+Project: PipeWire Audio and Video Test
+Purpose: Learning / Experimentation
+Status: Archived / Experimental
+
+Final Note
+
+If you find something useful here, feel free to learn from it, copy it, modify it, and experiment with it.
+
+However:
+
+Read it. Understand it. Test it. Take responsibility for your own code.
+
+That is part of learning Linux and programming.
